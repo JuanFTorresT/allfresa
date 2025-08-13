@@ -1,0 +1,138 @@
+@charset "UTF-8";
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.container{
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 1rem;
+    height: 100vh;
+}
+
+.titulo{
+    font-size: 1.5rem;
+    color: #C41314;
+}
+
+.containerContenido{
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-between;
+}
+
+.formulario{
+    display: flex;
+}
+
+.panelIzquierdo, .panelDerecho{
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    gap: 1rem;
+}
+
+label{
+    color: #C41314;
+    font-weight: bold;
+}
+
+input[type=text],input[type=number],textarea, select{
+    padding: .5rem;
+    width: 50%;
+    border-radius: 5px;
+    background-color: #EEE;
+    border: none;
+}
+
+.btn-cantidad{
+    background-color: #C41314;
+    color: #FFF;
+    padding: .5rem 1rem;
+    font-size: 1rem;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#inputCantidad::-webkit-inner-spin-button, #inputCantidad::-webkit-outer-spin-button{
+
+    -webkit-appearance: none;
+    
+}
+
+#inputCantidad{
+        width: 3rem;
+    text-align: center;
+}
+
+.btn-agregarProducto{
+    width: 50%;
+    cursor: pointer;
+}
+
+table{
+    border: none;
+    border-collapse: collapse;
+    table-layout: auto; /* <- esto permite el ajuste al contenido */
+    width: 50%;    
+}
+.tablaScroll {
+    max-height: 125px;   /* Ajusta a tu diseño */
+    overflow-y: auto; /* opcional: borde alrededor */
+}
+
+
+
+thead{
+    background-color: #C41314;
+    color: #FFF;
+    font-size: .8rem;
+    
+}
+
+th,td{
+    border: none;
+    padding: 8px 10px;
+    text-align: start;
+}
+
+tbody > tr:nth-of-type(even) {
+  background-color: rgb(237 238 242);
+}
+
+
+.containerBotones{
+    display: flex;
+    justify-content: space-between;
+}
+
+.btn-ventana{
+
+    cursor: pointer;
+    padding: .5rem 1rem;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.btn-secundario{
+    border: 1px solid #C41314;
+    background-color: #FFF;
+    color: #C41314;
+}
+
+.btn-principal{
+    color: white;
+    background-color: #C41314;
+    border: 1px solid #C41314;
+}
