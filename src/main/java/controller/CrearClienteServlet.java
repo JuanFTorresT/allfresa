@@ -9,6 +9,7 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import dao.ProductoDAO;
 import model.Cliente;
 import model.DetallePedido;
 import model.Pedido;
@@ -43,11 +44,21 @@ public class CrearClienteServlet extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
 		//doGet(request, response);
-		ArrayList<Pedido> pedidos = new ArrayList<Pedido>();
+		
+		//SE CREA LA LISTA DE DETALLES DEL PEDIDO
+		//LA LISTA DE DETALLES DEBERÍA INCLUIR A QUE ID PEDIDO PERTENECE CADA DETALLE.
 		ArrayList<DetallePedido> detallesPedido = new ArrayList<DetallePedido>();
 		
-		String producto = request.getParameter("productoSeleccionado");
+		//SE ESTABLECE CUAL ES EL PRODUCTO QUE ESTÁN AGREGANDO A LA LISTA DE PRODUCTOS.
+		int producto = Integer.parseInt(request.getParameter("productoSeleccionado"));
+		ProductoDAO daoProducto = new ProductoDAO();
+		Producto productoSeleccionado = daoProducto.obtenerProductoPorId(producto);
 		
+		//SE AGREGA EL PEDIDO A LA LISTA DE DETALLES PERO AQUÍ SE DEBE MANEJAR SESION PARA AGREGARLOS 1 A 1 Y QUE SE MANTENGA LA LISTA
+		DetallePedido detalle = new DetallePedido();
+		
+		
+		//SE ESTABLECEN LOS PARAMETROS DEL CLIENTE PARA CREAR EL OBJETO QUE SE ENVIARÁ AL DAO PARA GENERAR EL INSERT DEL CLIENTE
 		String cedula = request.getParameter("cedula");
 		String nombre = request.getParameter("nombre");
 		String apellido = request.getParameter("apellido");
@@ -55,7 +66,7 @@ public class CrearClienteServlet extends HttpServlet {
 		String direccion = request.getParameter("direccion");
 		String barrio = request.getParameter("barrio");
 		
-		Cliente cliente = new Cliente(cedula, nombre, apellido, celular, direccion, barrio, pedidos);
+		//Cliente cliente = new Cliente(cedula, nombre, apellido, celular, direccion, barrio, pedidos);
 		
 		System.out.println(producto);
 	}
